@@ -1,0 +1,53 @@
+body { background-color: #F8F6F1; color: #111827; font-family: 'Inter', sans-serif; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #E5E7EB; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #C8912B; }
+
+.title-main { font-size: 28px; line-height: 1.2; font-weight: 700; }
+.title-section { font-size: 20px; line-height: 1.3; font-weight: 600; }
+.text-body { font-size: 14px; line-height: 1.5; font-weight: 400; }
+.text-badge { font-size: 12px; font-weight: 600; }
+.text-table-header { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+
+.card { background-color: #FFFFFF; border-radius: 12px; padding: 20px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); border: 1px solid #E5E7EB; transition: all 0.2s ease; }
+.card:hover { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05); }
+
+/* Smooth transitions for numbers, badges, and status pills */
+.transition-metric { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+.text-badge, .status-pill { transition: all 0.2s ease; }
+
+/* Optimistic UI Highlight */
+@keyframes softGlow {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(200, 145, 43, 0); }
+  50% { transform: scale(1.02); box-shadow: 0 0 12px 2px rgba(200, 145, 43, 0.4); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(200, 145, 43, 0); }
+}
+.optimistic-highlight { animation: softGlow 0.4s ease-out; }
+
+.btn-primary { background-color: #1E3A5F; color: white; border-radius: 8px; padding: 6px 14px; font-size: 13px; font-weight: 600; transition: all 0.2s; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid transparent; }
+.btn-primary:hover { background-color: #152B47; transform: scale(1.02); }
+.btn-secondary { background-color: white; color: #1F2937; border: 1px solid #E5E7EB; border-radius: 8px; padding: 6px 14px; font-size: 13px; font-weight: 600; transition: all 0.2s; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.btn-secondary:hover { border-color: #1E3A5F; background-color: #F9FAFB; transform: scale(1.02); }
+
+.sidebar-item { display: flex; align-items: center; padding: 10px 16px; margin-bottom: 4px; border-radius: 8px; font-size: 14px; color: #9CA3AF; transition: all 0.2s; cursor: pointer; }
+.sidebar-item:hover { background-color: rgba(255,255,255,0.05); color: white; }
+.sidebar-item.active { background-color: rgba(200,145,43,0.1); color: #C8912B; font-weight: 600; border-left: 4px solid #C8912B; }
+
+.table-row-hover { transition: background-color 0.2s; }
+.table-row-hover:hover { background-color: #F8F6F1; }
+
+.sim-mode-active { box-shadow: inset 0 0 0 4px #EAB308 !important; }
+
+@keyframes shimmer { 0% { background-position: -1000px 0; } 100% { background-position: 1000px 0; } }
+.shimmer-effect { animation: shimmer 2s infinite linear; background: linear-gradient(to right, #f6f7f8 4%, #edeef1 25%, #f6f7f8 36%); background-size: 1000px 100%; }
+
+.gantt-container { display: flex; flex-direction: column; border: 1px solid #E5E7EB; border-radius: 12px; background: white; overflow-x: auto; position: relative; }
+.gantt-header { display: flex; border-bottom: 1px solid #E5E7EB; background: #F8F6F1; position: sticky; top: 0; z-index: 20; }
+.gantt-col-emp { width: 200px; padding: 12px; font-weight: bold; border-right: 1px solid #E5E7EB; flex-shrink: 0; background: #FAFAFA; }
+.gantt-col-day { flex: 1; min-width: 120px; padding: 12px; text-align: center; border-right: 1px solid #E5E7EB; font-size: 13px; font-weight: 600; color: #4B5563; }
+.gantt-row { display: flex; border-bottom: 1px solid #E5E7EB; min-height: 60px; position: relative; }
+.gantt-timeline { flex: 1; position: relative; background-image: linear-gradient(to right, #F1F5F9 1px, transparent 1px); background-size: calc(100% / 7) 100%; display: flex; flex-direction: column; padding: 8px 0; }
+.gantt-bar { position: absolute; height: 32px; border-radius: 6px; display: flex; align-items: center; padding: 0 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); overflow: hidden; white-space: nowrap; z-index: 10; font-size: 12px; font-weight: 600; border: 1px solid rgba(0,0,0,0.05); }
+.gantt-bar:hover { transform: scale(1.02) translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.15); z-index: 20; }
+.gantt-today-line { position: absolute; top: 0; bottom: 0; width: 2px; background-color: #C8912B; z-index: 5; pointer-events: none; }

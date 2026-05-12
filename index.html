@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PEAKPRIORITY - Du Muc Art Dashboard</title>
+    <!-- Tailwind CSS via Official CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { navy: '#1E3A5F', gold: '#C8912B', bg: '#F8F6F1', card: '#FFFFFF', sidebar: '#111827', text: '#111827', textSecondary: '#4B5563', textMuted: '#6B7280', border: '#E5E7EB' },
+                        priority: { a: '#DC2626', b: '#F97316', c: '#EAB308', d: '#16A34A', completed: '#9CA3AF' },
+                        risk: { criticalBg: '#FEE2E2', criticalText: '#991B1B', highBg: '#FFEDD5', highText: '#9A3412', monitorBg: '#FEF9C3', monitorText: '#854D0E', normalBg: '#DCFCE7', normalText: '#166534' },
+                        stage: { designBg: '#F3E8FF', designText: '#6B21A8', printingBg: '#DBEAFE', printingText: '#1D4ED8', finishingBg: '#FEF3C7', finishingText: '#92400E', qcBg: '#CCFBF1', qcText: '#0F766E', waitingBg: '#F3F4F6', waitingText: '#374151', deliveryBg: '#DCFCE7', deliveryText: '#166534' }
+                    },
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+                    boxShadow: { 'soft': '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)' }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="flex h-screen w-screen overflow-hidden text-brand-text">
+    <div id="app-root" class="flex w-full h-full"></div>
+    
+    <!-- UI Overlays -->
+    <div id="toast-container" class="fixed top-5 right-[-400px] transition-all duration-300 z-[9999] flex flex-col gap-2"></div>
+    
+    <div id="modal-overlay" class="fixed inset-0 bg-gray-900 bg-opacity-50 backdrop-blur-sm z-[9998] hidden opacity-0 transition-opacity flex justify-end" onclick="closeModal(event)">
+        <div id="modal-panel" class="bg-white w-[500px] h-full shadow-2xl translate-x-full transition-transform duration-300 p-6 overflow-y-auto" onclick="event.stopPropagation()"></div>
+    </div>
+    
+    <div id="popover-panel" class="fixed hidden bg-white shadow-xl border border-gray-200 rounded-lg p-4 z-[10000] w-72 text-sm pointer-events-none transition-opacity"></div>
+    <div id="preview-panel" class="fixed hidden bg-white shadow-2xl border-2 border-brand-gold rounded-lg p-4 z-[10000] w-80 pointer-events-none transition-opacity text-sm"></div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
